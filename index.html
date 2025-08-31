@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الموسيقى</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../assets/logo.svg" alt="لوجو مكتبة الموسيقى" class="logo-img">
+            <h1>مكتبة الموسيقى</h1>
+        </div>
+        <nav>
+            <a href="login.html">تسجيل الدخول</a>
+            <a href="#" id="searchNavLink">
+                <img src="../assets/search-icon.svg" alt="بحث" class="nav-icon">
+            </a>
+            <a href="#" id="logoutLink">
+                <img src="../assets/logout-icon.svg" alt="تسجيل الخروج" class="nav-icon">
+                تسجيل الخروج
+            </a>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="search-section">
+            <h3>البحث في الملفات</h3>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="ابحث عن ملف...">
+                <button id="searchButton">
+                    <img src="../assets/search-icon.svg" alt="بحث" class="search-icon">
+                </button>
+            </div>
+        </div>
+        <h2>إضافة ملفات جديدة</h2>
+        <div class="upload-section">
+            <div class="upload-item">
+                <label for="pdfUpload">
+                    <img src="../assets/pdf-icon.png" alt="PDF" class="icon">
+                    <p>إضافة ملفات PDF</p>
+                </label>
+                <input type="file" id="pdfUpload" accept=".pdf" multiple style="display: none;">
+            </div>
+            <div class="upload-item">
+                <label for="mp3Upload">
+                    <img src="../assets/mp3-icon.png" alt="MP3" class="icon">
+                    <p>إضافة أصوات MP3</p>
+                </label>
+                <input type="file" id="mp3Upload" accept=".mp3" multiple style="display: none;">
+            </div>
+            <div class="upload-item">
+                <label for="attachmentUpload">
+                    <img src="../assets/attachment-icon.png" alt="Attachment" class="icon">
+                    <p>إضافة المرفقات والمستندات</p>
+                </label>
+                <input type="file" id="attachmentUpload" accept="*" multiple style="display: none;">
+            </div>
+        </div>
+        <div id="fileList">
+            <h3>الملفات المضافة</h3>
+            <button id="clearAllBtn" class="clear-all-btn">حذف جميع الملفات</button>
+            <button id="undoBtn" class="undo-btn">إلغاء آخر ملف</button>
+
+            <!-- أيقونة PDF قابلة للنقر -->
+            <div class="file-category-icon" id="pdfCategoryIcon">
+                <img src="../assets/pdf-icon.png" alt="PDF" class="icon">
+                <span>ملفات PDF</span>
+                <span class="toggle-arrow">▼</span>
+            </div>
+            <div id="pdfFiles" class="file-category pdf-category">
+                <ul id="pdfFileList"></ul>
+            </div>
+
+            <!-- أيقونة MP3 قابلة للنقر -->
+            <div class="file-category-icon" id="mp3CategoryIcon">
+                <img src="../assets/mp3-icon.png" alt="MP3" class="icon">
+                <span>ملفات MP3</span>
+                <span class="toggle-arrow">▼</span>
+            </div>
+            <div id="mp3Files" class="file-category mp3-category">
+                <ul id="mp3FileList"></ul>
+            </div>
+            <!-- أيقونة المرفقات قابلة للنقر -->
+            <div class="file-category-icon" id="attachmentCategoryIcon">
+                <img src="../assets/attachment-icon.png" alt="Attachment" class="icon">
+                <span>المرفقات والمستندات</span>
+                <span class="toggle-arrow">▼</span>
+            </div>
+            <div id="attachmentFiles" class="file-category attachment-category">
+                <ul id="attachmentFileList"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="../js/script.js"></script>
+</body>
+</html>
